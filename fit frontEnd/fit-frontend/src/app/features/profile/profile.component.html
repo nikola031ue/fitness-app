@@ -1,0 +1,295 @@
+<div class="profile-page">
+
+  <!-- ─── Navbar ─────────────────────────────────────────────────────────── -->
+  <header class="nav">
+    <div class="nav__brand">
+      <span class="nav__logo">FIT</span>
+      <span class="nav__tagline">MY PROFILE</span>
+    </div>
+    <div class="nav__actions">
+      <button class="btn-ghost" (click)="onBack()">← Back to Coaches</button>
+      <button class="btn-logout" (click)="onLogout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- ─── Profile hero ───────────────────────────────────────────────────── -->
+  <div class="profile-hero">
+    <div class="profile-hero__avatar">
+      @if (isCoach && getAvatarSrc(coachProfile()?.profileImageUrl ?? null); as src) {
+        <img [src]="src" [alt]="user?.firstName" class="avatar-img" />
+      } @else {
+        <div class="avatar-initials">{{ getInitials() }}</div>
+      }
+    </div>
+    <div class="profile-hero__info">
+      <h1 class="profile-hero__name">{{ user?.firstName }} {{ user?.lastName }}</h1>
+      <span class="role-badge" [class.role-badge--coach]="isCoach">{{ user?.role }}</span>
+    </div>
+  </div>
+
+  <!-- ─── Main sections ──────────────────────────────────────────────────── -->
+  <main class="profile-main">
+
+    <!-- ── COACH SECTIONS ───────────────────────────────────────────────── -->
+    @if (isCoach) {
+
+      @if (isLoadingProfile()) {
+        <div class="state-center">
+          <div class="p-spinner"></div>
+          <p>Loading your profile...</p>
+        </div>
+      } @else {
+
+        @if (loadError()) {
+          <div class="alert-info">{{ loadError() }}</div>
+        }
+
+        <!-- Professional Info -->
+        <section class="p-section">
+          <div class="p-section__header">
+            <h2 class="p-section__title">Professional Info</h2>
+            <p class="p-section__subtitle">Sport, experience, location, and credentials</p>
+          </div>
+
+          <form class="p-form" [formGroup]="infoForm" (ngSubmit)="onSaveInfo()">
+            <div class="p-grid-2">
+              <div class="field-group">
+                <label class="field-label">Sport</label>
+                <select class="field-input" formControlName="sport"
+                  [class.field-input--error]="infoForm.get('sport')?.invalid && infoForm.get('sport')?.touched">
+                  <option value="">Select sport</option>
+                  @for (s of sportOptions; track s) {
+                    <option [value]="s">{{ s }}</option>
+                  }
+                </select>
+                @if (fieldError(infoForm, 'sport'); as err) {
+                  <span class="field-error">{{ err }}</span>
+                }
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Years of Experience</label>
+                <input class="field-input" type="number" formControlName="yearsOfExperience"
+                  [class.field-input--error]="infoForm.get('yearsOfExperience')?.invalid && infoForm.get('yearsOfExperience')?.touched"
+                  min="0" max="70" />
+                @if (fieldError(infoForm, 'yearsOfExperience'); as err) {
+                  <span class="field-error">{{ err }}</span>
+                }
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">City</label>
+                <input class="field-input" type="text" formControlName="city" placeholder="e.g. Belgrade"
+                  [class.field-input--error]="infoForm.get('city')?.invalid && infoForm.get('city')?.touched" />
+                @if (fieldError(infoForm, 'city'); as err) {
+                  <span class="field-error">{{ err }}</span>
+                }
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Municipality (Opština)</label>
+                <input class="field-input" type="text" formControlName="municipality" placeholder="e.g. Novi Beograd"
+                  [class.field-input--error]="infoForm.get('municipality')?.invalid && infoForm.get('municipality')?.touched" />
+                @if (fieldError(infoForm, 'municipality'); as err) {
+                  <span class="field-error">{{ err }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Certificates / Diplomas <span class="field-optional">(optional)</span></label>
+              <textarea class="field-input field-textarea" formControlName="certificates"
+                placeholder="List your certifications..." rows="3"></textarea>
+            </div>
+
+            @if (errorInfo()) {
+              <div class="alert-error">{{ errorInfo() }}</div>
+            }
+            @if (successInfo()) {
+              <div class="alert-success">✓ Professional info saved successfully.</div>
+            }
+
+            <div class="p-form__footer">
+              <button type="submit" class="btn-save" [disabled]="isSavingInfo()">
+                @if (isSavingInfo()) { <span class="btn-spinner"></span> } Saving...
+                @if (!isSavingInfo()) { Save Changes }
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Schedule -->
+        <section class="p-section">
+          <div class="p-section__header">
+            <h2 class="p-section__title">Schedule</h2>
+            <p class="p-section__subtitle">Working days and available hours</p>
+          </div>
+
+          <form class="p-form" [formGroup]="scheduleForm" (ngSubmit)="onSaveSchedule()">
+            <div class="field-group">
+              <label class="field-label">Working Days</label>
+              <div class="day-chips">
+                @for (day of allDays; track day) {
+                  <button type="button" class="day-chip"
+                    [class.day-chip--active]="isDaySelected(day)"
+                    (click)="toggleDay(day)">
+                    {{ day.slice(0, 3) }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="p-grid-2">
+              <div class="field-group">
+                <label class="field-label">Hours From</label>
+                <input class="field-input" type="time" formControlName="workingHoursFrom"
+                  [class.field-input--error]="scheduleForm.get('workingHoursFrom')?.invalid && scheduleForm.get('workingHoursFrom')?.touched" />
+                @if (fieldError(scheduleForm, 'workingHoursFrom'); as err) {
+                  <span class="field-error">{{ err }}</span>
+                }
+              </div>
+              <div class="field-group">
+                <label class="field-label">Hours To</label>
+                <input class="field-input" type="time" formControlName="workingHoursTo"
+                  [class.field-input--error]="scheduleForm.get('workingHoursTo')?.invalid && scheduleForm.get('workingHoursTo')?.touched" />
+                @if (fieldError(scheduleForm, 'workingHoursTo'); as err) {
+                  <span class="field-error">{{ err }}</span>
+                }
+              </div>
+            </div>
+
+            @if (errorSchedule()) {
+              <div class="alert-error">{{ errorSchedule() }}</div>
+            }
+            @if (successSchedule()) {
+              <div class="alert-success">✓ Schedule saved successfully.</div>
+            }
+
+            <div class="p-form__footer">
+              <button type="submit" class="btn-save" [disabled]="isSavingSchedule()">
+                @if (isSavingSchedule()) { <span class="btn-spinner"></span> Saving... }
+                @if (!isSavingSchedule()) { Save Changes }
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Photo & Bio -->
+        <section class="p-section">
+          <div class="p-section__header">
+            <h2 class="p-section__title">Photo & Bio</h2>
+            <p class="p-section__subtitle">Profile picture and personal coaching bio</p>
+          </div>
+
+          <div class="p-form">
+            <!-- Avatar upload -->
+            <div class="field-group">
+              <label class="field-label">Profile Picture</label>
+              <div class="media-row">
+                <div class="media-preview">
+                  @if (previewUrl()) {
+                    <img [src]="previewUrl()!" alt="Preview" class="media-preview__img" />
+                    <button type="button" class="media-preview__remove" (click)="removePhoto()" title="Remove photo">✕</button>
+                  } @else {
+                    <div class="media-preview__placeholder">{{ getInitials() }}</div>
+                  }
+                </div>
+                <div class="drop-zone" (dragover)="onDragOver($event)" (drop)="onDrop($event)"
+                  (click)="fileInput.click()" role="button" tabindex="0">
+                  <span class="drop-zone__icon">📷</span>
+                  <span class="drop-zone__text">Drop image here or <strong>click to browse</strong></span>
+                  <span class="drop-zone__hint">JPEG · PNG · WebP · max 5 MB</span>
+                  <input #fileInput type="file" accept="image/jpeg,image/png,image/webp"
+                    class="sr-only" (change)="onFileSelected($event)" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Bio -->
+            <div class="field-group">
+              <label class="field-label">
+                Bio
+                <span class="bio-counter" [class.bio-counter--limit]="isNearLimit()">
+                  {{ bioRemaining() }} left
+                </span>
+              </label>
+              <textarea class="field-input field-textarea" rows="5"
+                [value]="bio()" (input)="onBioInput($event)"
+                placeholder="Tell athletes about your coaching philosophy, experience, and specialities...">
+              </textarea>
+            </div>
+
+            @if (errorMedia()) {
+              <div class="alert-error">{{ errorMedia() }}</div>
+            }
+            @if (successMedia()) {
+              <div class="alert-success">✓ Photo and bio saved successfully.</div>
+            }
+
+            <div class="p-form__footer">
+              <button type="button" class="btn-save" [disabled]="isSavingMedia()" (click)="onSaveMedia()">
+                @if (isSavingMedia()) { <span class="btn-spinner"></span> Saving... }
+                @if (!isSavingMedia()) { Save Media }
+              </button>
+            </div>
+          </div>
+        </section>
+
+      }
+    }
+
+    <!-- ── USER / SHARED SECTION ────────────────────────────────────────── -->
+    <section class="p-section">
+      <div class="p-section__header">
+        <h2 class="p-section__title">Personal Info</h2>
+        <p class="p-section__subtitle">Your name and email address</p>
+      </div>
+
+      <form class="p-form" [formGroup]="profileForm" (ngSubmit)="onSaveProfile()">
+        <div class="p-grid-2">
+          <div class="field-group">
+            <label class="field-label">First Name</label>
+            <input class="field-input" type="text" formControlName="firstName"
+              [class.field-input--error]="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched" />
+            @if (fieldError(profileForm, 'firstName'); as err) {
+              <span class="field-error">{{ err }}</span>
+            }
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Last Name</label>
+            <input class="field-input" type="text" formControlName="lastName"
+              [class.field-input--error]="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched" />
+            @if (fieldError(profileForm, 'lastName'); as err) {
+              <span class="field-error">{{ err }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <input class="field-input" type="email" formControlName="email"
+            [class.field-input--error]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched" />
+          @if (fieldError(profileForm, 'email'); as err) {
+            <span class="field-error">{{ err }}</span>
+          }
+        </div>
+
+        @if (errorUser()) {
+          <div class="alert-error">{{ errorUser() }}</div>
+        }
+        @if (successUser()) {
+          <div class="alert-success">✓ Personal info saved successfully.</div>
+        }
+
+        <div class="p-form__footer">
+          <button type="submit" class="btn-save" [disabled]="isSavingUser()">
+            @if (isSavingUser()) { <span class="btn-spinner"></span> Saving... }
+            @if (!isSavingUser()) { Save Changes }
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+</div>

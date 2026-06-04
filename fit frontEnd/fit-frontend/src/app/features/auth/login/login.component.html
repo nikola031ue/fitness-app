@@ -1,0 +1,126 @@
+<div class="auth-page">
+
+  <!-- Left brand panel -->
+  <aside class="brand-panel" aria-hidden="true">
+    <div class="brand-glow brand-glow--top"></div>
+    <div class="brand-glow brand-glow--bottom"></div>
+    <div class="brand-content">
+      <div class="brand-logo">
+        <span class="brand-logo__icon"></span>
+        <span class="brand-logo__text">FIT</span>
+      </div>
+      <h2 class="brand-headline">Train Hard.<br />Track Smart.<br /><span class="text-accent">Win Big.</span></h2>
+      <p class="brand-tagline">Your ultimate fitness platform. Every rep, every mile, every victory — tracked.</p>
+      <div class="brand-stats">
+        <div class="brand-stat">
+          <span class="brand-stat__value">10K+</span>
+          <span class="brand-stat__label">Athletes</span>
+        </div>
+        <div class="brand-stat">
+          <span class="brand-stat__value">500+</span>
+          <span class="brand-stat__label">Coaches</span>
+        </div>
+        <div class="brand-stat">
+          <span class="brand-stat__value">1M+</span>
+          <span class="brand-stat__label">Workouts</span>
+        </div>
+      </div>
+    </div>
+    <div class="brand-slash"></div>
+  </aside>
+
+  <!-- Right form panel -->
+  <main class="form-panel">
+    <div class="form-card">
+
+      <div class="mobile-logo" aria-label="FIT">FIT</div>
+
+      <div class="form-header">
+        <h1 class="form-title">Welcome back</h1>
+        <p class="form-subtitle">Sign in to continue your journey</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate class="auth-form">
+
+        <!-- Email -->
+        <div class="field-group">
+          <label for="login-email" class="field-label">Email address</label>
+          <input
+            id="login-email"
+            type="email"
+            formControlName="email"
+            class="field-input"
+            [class.field-input--error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+            placeholder="you@example.com"
+            autocomplete="email"
+            aria-required="true"
+            [attr.aria-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+            aria-describedby="login-email-error"
+          />
+          @if (loginForm.get('email')?.errors?.['required'] && loginForm.get('email')?.touched) {
+            <span id="login-email-error" class="field-error" role="alert">Email is required</span>
+          } @else if (loginForm.get('email')?.errors?.['email'] && loginForm.get('email')?.touched) {
+            <span id="login-email-error" class="field-error" role="alert">Please enter a valid email address</span>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <label for="login-password" class="field-label">Password</label>
+          <div class="field-input-wrapper">
+            <input
+              id="login-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              class="field-input"
+              [class.field-input--error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+              placeholder="Your password"
+              autocomplete="current-password"
+              aria-required="true"
+              [attr.aria-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+              aria-describedby="login-password-error"
+            />
+            <button
+              type="button"
+              class="toggle-visibility"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            >{{ showPassword() ? 'Hide' : 'Show' }}</button>
+          </div>
+          @if (loginForm.get('password')?.errors?.['required'] && loginForm.get('password')?.touched) {
+            <span id="login-password-error" class="field-error" role="alert">Password is required</span>
+          }
+        </div>
+
+        <!-- Server error -->
+        @if (errorMessage()) {
+          <div class="alert-error" role="alert" aria-live="assertive">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="isLoading()"
+          [attr.aria-busy]="isLoading()"
+        >
+          @if (isLoading()) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+            Signing in...
+          } @else {
+            Sign In
+          }
+        </button>
+
+      </form>
+
+      <p class="form-switch">
+        New to FIT?&nbsp;<a routerLink="/auth/register" class="link-accent">Create your account</a>
+      </p>
+
+    </div>
+  </main>
+
+</div>

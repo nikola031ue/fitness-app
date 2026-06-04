@@ -1,0 +1,253 @@
+<div class="setup-page">
+
+  <!-- Top header bar -->
+  <header class="setup-header">
+    <div class="setup-logo" aria-label="FIT">FIT</div>
+    <nav class="setup-steps" aria-label="Registration progress">
+      <span class="step step--done" aria-current="false">
+        <span class="step__dot" aria-hidden="true"></span>
+        Account created
+      </span>
+      <span class="step__connector" aria-hidden="true"></span>
+      <span class="step step--active" aria-current="step">
+        <span class="step__dot" aria-hidden="true"></span>
+        Coach profile
+      </span>
+    </nav>
+  </header>
+
+  <!-- Form area -->
+  <main class="setup-main">
+    <div class="setup-card">
+
+      <div class="setup-card__header">
+        <h1 class="setup-card__title">Complete your coaching profile</h1>
+        <p class="setup-card__subtitle">Tell athletes about your expertise and availability</p>
+      </div>
+
+      <form [formGroup]="setupForm" (ngSubmit)="onSubmit()" novalidate class="setup-form">
+
+        <!-- ── Section 1: Expertise ── -->
+        <section class="form-section">
+          <h2 class="section-title">Expertise</h2>
+
+          <div class="section-fields section-fields--2col">
+
+            <!-- Sport -->
+            <div class="field-group">
+              <label for="sport" class="field-label">Sport</label>
+              <div class="select-wrapper">
+                <select
+                  id="sport"
+                  formControlName="sport"
+                  class="field-select"
+                  [class.field-select--error]="setupForm.get('sport')?.invalid && setupForm.get('sport')?.touched"
+                  aria-required="true"
+                  [attr.aria-invalid]="setupForm.get('sport')?.invalid && setupForm.get('sport')?.touched"
+                  aria-describedby="sport-error"
+                >
+                  <option value="" disabled>Select a sport</option>
+                  @for (s of sports; track s.value) {
+                    <option [value]="s.value">{{ s.label }}</option>
+                  }
+                </select>
+              </div>
+              @if (setupForm.get('sport')?.errors?.['required'] && setupForm.get('sport')?.touched) {
+                <span id="sport-error" class="field-error" role="alert">Please select a sport</span>
+              }
+            </div>
+
+            <!-- Years of experience -->
+            <div class="field-group">
+              <label for="yearsOfExp" class="field-label">Years of experience</label>
+              <input
+                id="yearsOfExp"
+                type="number"
+                formControlName="yearsOfExperience"
+                class="field-input"
+                [class.field-input--error]="setupForm.get('yearsOfExperience')?.invalid && setupForm.get('yearsOfExperience')?.touched"
+                placeholder="e.g. 5"
+                min="0"
+                max="70"
+                aria-required="true"
+                [attr.aria-invalid]="setupForm.get('yearsOfExperience')?.invalid && setupForm.get('yearsOfExperience')?.touched"
+                aria-describedby="exp-error"
+              />
+              @if (setupForm.get('yearsOfExperience')?.errors?.['required'] && setupForm.get('yearsOfExperience')?.touched) {
+                <span id="exp-error" class="field-error" role="alert">Years of experience is required</span>
+              } @else if (setupForm.get('yearsOfExperience')?.errors?.['min'] && setupForm.get('yearsOfExperience')?.touched) {
+                <span id="exp-error" class="field-error" role="alert">Value must be 0 or greater</span>
+              }
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ── Section 2: Location ── -->
+        <section class="form-section">
+          <h2 class="section-title">Location</h2>
+
+          <div class="section-fields section-fields--2col">
+
+            <div class="field-group">
+              <label for="city" class="field-label">City</label>
+              <input
+                id="city"
+                type="text"
+                formControlName="city"
+                class="field-input"
+                [class.field-input--error]="setupForm.get('city')?.invalid && setupForm.get('city')?.touched"
+                placeholder="e.g. Belgrade"
+                autocomplete="address-level2"
+                aria-required="true"
+                [attr.aria-invalid]="setupForm.get('city')?.invalid && setupForm.get('city')?.touched"
+                aria-describedby="city-error"
+              />
+              @if (setupForm.get('city')?.errors?.['required'] && setupForm.get('city')?.touched) {
+                <span id="city-error" class="field-error" role="alert">City is required</span>
+              }
+            </div>
+
+            <div class="field-group">
+              <label for="municipality" class="field-label">Municipality (Opština)</label>
+              <input
+                id="municipality"
+                type="text"
+                formControlName="municipality"
+                class="field-input"
+                [class.field-input--error]="setupForm.get('municipality')?.invalid && setupForm.get('municipality')?.touched"
+                placeholder="e.g. Stari Grad"
+                aria-required="true"
+                [attr.aria-invalid]="setupForm.get('municipality')?.invalid && setupForm.get('municipality')?.touched"
+                aria-describedby="municipality-error"
+              />
+              @if (setupForm.get('municipality')?.errors?.['required'] && setupForm.get('municipality')?.touched) {
+                <span id="municipality-error" class="field-error" role="alert">Municipality is required</span>
+              }
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ── Section 3: Availability ── -->
+        <section class="form-section">
+          <h2 class="section-title">Availability</h2>
+
+          <!-- Working days -->
+          <div class="field-group">
+            <span id="days-label" class="field-label">Working days</span>
+            <div
+              class="days-grid"
+              role="group"
+              aria-labelledby="days-label"
+              aria-describedby="days-error"
+              [class.days-grid--error]="daysError()"
+            >
+              @for (day of weekDays; track day.value) {
+                <label
+                  class="day-chip"
+                  [class.day-chip--active]="isDaySelected(day.value)"
+                >
+                  <input
+                    type="checkbox"
+                    class="sr-only"
+                    [value]="day.value"
+                    [checked]="isDaySelected(day.value)"
+                    (change)="toggleDay(day.value)"
+                    [attr.aria-label]="day.label"
+                  />
+                  {{ day.short }}
+                </label>
+              }
+            </div>
+            @if (daysError()) {
+              <span id="days-error" class="field-error" role="alert">Please select at least one working day</span>
+            }
+          </div>
+
+          <!-- Working hours -->
+          <div class="section-fields section-fields--2col hours-row">
+
+            <div class="field-group">
+              <label for="hoursFrom" class="field-label">From</label>
+              <input
+                id="hoursFrom"
+                type="time"
+                formControlName="workingHoursFrom"
+                class="field-input field-input--time"
+                [class.field-input--error]="setupForm.get('workingHoursFrom')?.invalid && setupForm.get('workingHoursFrom')?.touched"
+                aria-required="true"
+                [attr.aria-invalid]="setupForm.get('workingHoursFrom')?.invalid && setupForm.get('workingHoursFrom')?.touched"
+                aria-describedby="hours-from-error"
+              />
+              @if (setupForm.get('workingHoursFrom')?.errors?.['required'] && setupForm.get('workingHoursFrom')?.touched) {
+                <span id="hours-from-error" class="field-error" role="alert">Start time is required</span>
+              }
+            </div>
+
+            <div class="field-group">
+              <label for="hoursTo" class="field-label">To</label>
+              <input
+                id="hoursTo"
+                type="time"
+                formControlName="workingHoursTo"
+                class="field-input field-input--time"
+                [class.field-input--error]="setupForm.get('workingHoursTo')?.invalid && setupForm.get('workingHoursTo')?.touched"
+                aria-required="true"
+                [attr.aria-invalid]="setupForm.get('workingHoursTo')?.invalid && setupForm.get('workingHoursTo')?.touched"
+                aria-describedby="hours-to-error"
+              />
+              @if (setupForm.get('workingHoursTo')?.errors?.['required'] && setupForm.get('workingHoursTo')?.touched) {
+                <span id="hours-to-error" class="field-error" role="alert">End time is required</span>
+              }
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ── Section 4: Credentials ── -->
+        <section class="form-section">
+          <h2 class="section-title">Credentials</h2>
+
+          <div class="field-group">
+            <label for="certificates" class="field-label">
+              Certificates &amp; Diplomas
+              <span class="field-optional">(optional)</span>
+            </label>
+            <textarea
+              id="certificates"
+              formControlName="certificates"
+              class="field-textarea"
+              placeholder="List your certifications, diplomas or relevant qualifications — one per line..."
+              rows="4"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Server error -->
+        @if (errorMessage()) {
+          <div class="alert-error" role="alert" aria-live="assertive">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn-primary btn-submit"
+          [disabled]="isLoading()"
+          [attr.aria-busy]="isLoading()"
+        >
+          @if (isLoading()) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+            Saving profile...
+          } @else {
+            Complete Profile
+          }
+        </button>
+
+      </form>
+    </div>
+  </main>
+
+</div>

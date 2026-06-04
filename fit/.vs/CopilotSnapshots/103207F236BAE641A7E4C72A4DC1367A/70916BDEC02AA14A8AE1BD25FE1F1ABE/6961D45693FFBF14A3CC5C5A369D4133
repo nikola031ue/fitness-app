@@ -1,0 +1,176 @@
+﻿using fit.Models;
+using Npgsql;
+using System;
+using System.Collections.Generic;
+using System.Data;
+
+namespace fit
+{
+    public class PostgresCoachInfoRepository : ICoachInfoRepository
+    {
+        private readonly Infrastructure.DbConnectionFactory _connectionFactory;
+
+        public PostgresCoachInfoRepository(Infrastructure.DbConnectionFactory connectionFactory)
+        {
+            _connectionFactory = connectionFactory;
+        }
+
+        public CoachInfo Create(CoachInfo coachInfo)
+        {
+            using (var conn = _connectionFactory.CreateConnection())
+            {
+                conn.Open();
+                using (var tx = conn.BeginTransaction())
+                {
+                    int profileId;
+
+                    using (var cmd = conn.CreateCommand())
+                    {
+                        cmd.Transaction = tx;
+                        cmd.CommandText = @"
+                            INSERT INTO coach_profiles
+                                (user_id, sport, years_of_experience, city, municipality, certificates)
+                            VALUES
+                                (@userId, @sport, @yearsOfExperience, @city, @municipality, @certificates)
+                            RETURNING id";
+
+                        AddParameter(cmd, "userId", coachInfo.UserId);
+                        AddParameter(cmd, "sport", coachInfo.Sport);
+                        AddParameter(cmd, "yearsOfExperience", coachInfo.YearsOfExperience);
+                        AddParameter(cmd, "city", (object)coachInfo.City ?? DBNull.Value);
+                        AddParameter(cmd, "municipality", (object)coachInfo.Municipality ?? DBNull.Value);
+                        AddParameter(cmd, "certificates", (object)coachInfo.Certificates ?? DBNull.Value);
+
+                        profileId = Convert.ToInt32(cmd.ExecuteScalar());
+                        coachInfo.Id = profileId;
+                    }
+
+                    if (coachInfo.WorkingDays != null)
+                    {
+                        foreach (var day in coachInfo.WorkingDays)
+                        {
+                            using (var cmd = conn.CreateCommand())
+                            {
+                                cmd.Transaction = tx;
+                                cmd.CommandText = @"
+                                    INSERT INTO coach_working_days (coach_profile_id, day_of_week)
+                                    VALUES (@profileId, @day)
+                                    ON CONFLICT (coach_profile_id, day_of_week) DO NOTHING";
+                                AddParameter(cmd, "profileId", profileId);
+                                AddParameter(cmd, "day", day);
+                                cmd.ExecuteNonQuery();
+                            }
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(coachInfo.WorkingHoursFrom) && !string.IsNullOrEmpty(coachInfo.WorkingHoursTo))
+                    {
+                        foreach (var day in coachInfo.WorkingDays ?? new List<string>())
+                        {
+                            using (var cmd = conn.CreateCommand())
+                            {
+                                cmd.Transaction = tx;
+                                cmd.CommandText = @"
+                                    INSERT INTO coach_working_hours (coach_profile_id, day_of_week, hours_from, hours_to)
+                                    VALUES (@profileId, @day, @hoursFrom::time, @hoursTo::time)
+                                    ON CONFLICT (coach_profile_id, day_of_week) DO NOTHING";
+                                AddParameter(cmd, "profileId", profileId);
+                                AddParameter(cmd, "day", day);
+                                AddParameter(cmd, "hoursFrom", coachInfo.WorkingHoursFrom);
+                                AddParameter(cmd, "hoursTo", coachInfo.WorkingHoursTo);
+                                cmd.ExecuteNonQuery();
+                            }
+                        }
+                    }
+
+                    tx.Commit();
+                    return coachInfo;
+                }
+            }
+        }
+
+        public CoachInfo GetByUserId(Guid userId)
+        {
+            using (var conn = _connectionFactory.CreateConnection())
+            {
+                conn.Open();
+                CoachInfo coachInfo = null;
+
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        SELECT id, user_id, sport, years_of_experience, city, municipality, certificates
+                        FROM coach_profiles
+                        WHERE user_id = @userId";
+                    AddParameter(cmd, "userId", userId);
+
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        if (!reader.Read()) return null;
+                        coachInfo = MapCoachInfo(reader);
+                    }
+                }
+
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        SELECT day_of_week FROM coach_working_days
+                        WHERE coach_profile_id = @profileId
+                        ORDER BY CASE day_of_week
+                            WHEN 'Monday'    THEN 1 WHEN 'Tuesday'  THEN 2
+                            WHEN 'Wednesday' THEN 3 WHEN 'Thursday' THEN 4
+                            WHEN 'Friday'    THEN 5 WHEN 'Saturday' THEN 6
+                            WHEN 'Sunday'    THEN 7 END";
+                    AddParameter(cmd, "profileId", coachInfo.Id);
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        coachInfo.WorkingDays = new List<string>();
+                        while (reader.Read())
+                            coachInfo.WorkingDays.Add(reader.GetString(0));
+                    }
+                }
+
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        SELECT hours_from, hours_to FROM coach_working_hours
+                        WHERE coach_profile_id = @profileId
+                        LIMIT 1";
+                    AddParameter(cmd, "profileId", coachInfo.Id);
+                    using (var reader = (NpgsqlDataReader)cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            coachInfo.WorkingHoursFrom = reader.GetTimeSpan(0).ToString(@"hh\:mm");
+                            coachInfo.WorkingHoursTo   = reader.GetTimeSpan(1).ToString(@"hh\:mm");
+                        }
+                    }
+                }
+
+                return coachInfo;
+            }
+        }
+
+        private static CoachInfo MapCoachInfo(IDataReader reader)
+        {
+            return new CoachInfo
+            {
+                Id = reader.GetInt32(reader.GetOrdinal("id")),
+                UserId = reader.GetGuid(reader.GetOrdinal("user_id")),
+                Sport = reader.GetString(reader.GetOrdinal("sport")),
+                YearsOfExperience = reader.GetInt32(reader.GetOrdinal("years_of_experience")),
+                City = reader.IsDBNull(reader.GetOrdinal("city")) ? null : reader.GetString(reader.GetOrdinal("city")),
+                Municipality = reader.IsDBNull(reader.GetOrdinal("municipality")) ? null : reader.GetString(reader.GetOrdinal("municipality")),
+                Certificates = reader.IsDBNull(reader.GetOrdinal("certificates")) ? null : reader.GetString(reader.GetOrdinal("certificates"))
+            };
+        }
+
+        private static void AddParameter(IDbCommand cmd, string name, object value)
+        {
+            var param = cmd.CreateParameter();
+            param.ParameterName = name;
+            param.Value = value ?? DBNull.Value;
+            cmd.Parameters.Add(param);
+        }
+    }
+}

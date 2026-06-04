@@ -1,0 +1,133 @@
+<div class="dashboard-page">
+
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="nav__brand">
+      <span class="nav__logo">FIT</span>
+      <span class="nav__tagline">COACHES</span>
+    </div>
+    <div class="nav__user">
+      <span class="nav__greeting">Hi, {{ user?.firstName }}</span>
+      <button class="btn-profile" (click)="goToProfile()">My Profile</button>
+      <button class="btn-logout" (click)="onLogout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Search / Filter Bar -->
+  <section class="search-bar">
+    <div class="search-bar__inner">
+      <h1 class="search-bar__title">Find Your <span>Coach</span></h1>
+      <div class="search-bar__controls">
+
+        <div class="search-field">
+          <label class="search-field__label">Sport</label>
+          <select class="search-field__input" [(ngModel)]="filterSport">
+            <option value="">All Sports</option>
+            @for (sport of sportOptions; track sport) {
+              <option [value]="sport">{{ sport }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="search-field">
+          <label class="search-field__label">City</label>
+          <input
+            class="search-field__input"
+            type="text"
+            placeholder="e.g. Belgrade"
+            [(ngModel)]="filterCity"
+            (keyup.enter)="onSearch()"
+          />
+        </div>
+
+        <div class="search-field search-field--actions">
+          <button class="btn-search" (click)="onSearch()">Search</button>
+          <button class="btn-clear" (click)="onClearFilters()">Clear</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Coach Grid -->
+  <main class="coaches-main">
+
+    @if (isLoading()) {
+      <div class="state-center">
+        <div class="spinner"></div>
+        <p>Loading coaches...</p>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="state-center">
+        <p class="state-error-text">{{ errorMessage() }}</p>
+        <button class="btn-search" (click)="loadCoaches()">Retry</button>
+      </div>
+    } @else if (coaches().length === 0) {
+      <div class="state-center">
+        <span class="state-empty-icon">🔍</span>
+        <p>No coaches found. Try different search criteria.</p>
+        <button class="btn-clear" (click)="onClearFilters()">Clear Filters</button>
+      </div>
+    } @else {
+      <p class="coaches-count">{{ coaches().length }} coach{{ coaches().length !== 1 ? 'es' : '' }} found</p>
+      <div class="coaches-grid">
+        @for (coach of coaches(); track coach.userId) {
+          <div class="coach-card">
+
+            <div class="coach-card__avatar">
+              @if (getAvatarSrc(coach.profileImageUrl); as src) {
+                <img [src]="src" [alt]="coach.firstName + ' ' + coach.lastName" class="coach-card__avatar-img" />
+              } @else {
+                <div class="coach-card__avatar-initials">{{ getInitials(coach) }}</div>
+              }
+            </div>
+
+            <div class="coach-card__body">
+              <h2 class="coach-card__name">{{ coach.firstName }} {{ coach.lastName }}</h2>
+
+              <div class="coach-card__sport">
+                <span class="sport-badge" [attr.data-sport]="coach.sport">
+                  {{ getSportIcon(coach.sport) }} {{ coach.sport }}
+                </span>
+              </div>
+
+              <div class="coach-card__meta">
+                <div class="meta-item">
+                  <span class="meta-item__icon">📍</span>
+                  <span>{{ coach.city }}, {{ coach.municipality }}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-item__icon">⏰</span>
+                  <span>{{ formatHours(coach.workingHoursFrom, coach.workingHoursTo) }}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-item__icon">🏆</span>
+                  <span>{{ coach.yearsOfExperience }} yr{{ coach.yearsOfExperience !== 1 ? 's' : '' }} experience</span>
+                </div>
+              </div>
+
+              @if (coach.workingDays.length) {
+                <div class="coach-card__days">
+                  @for (day of getUniqueDays(coach.workingDays); track day) {
+                    <span class="day-pill">{{ day.slice(0, 3) }}</span>
+                  }
+                </div>
+              }
+
+              @if (coach.bio) {
+                <p class="coach-card__bio">{{ coach.bio }}</p>
+              }
+            </div>
+
+            <div class="coach-card__footer">
+              <button class="btn-view" (click)="viewCoach(coach.userId)">View Profile</button>
+            </div>
+
+          </div>
+        }
+      </div>
+    }
+
+  </main>
+
+</div>

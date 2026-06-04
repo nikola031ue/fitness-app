@@ -1,0 +1,241 @@
+// ─── Section shell ────────────────────────────────────────────────────────────
+.media-section {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+// ─── Photo area ───────────────────────────────────────────────────────────────
+.photo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.drop-zone {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  border-radius: 50%;
+  border: 2px dashed var(--color-border);
+  background: var(--color-surface-2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  overflow: hidden;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+
+  &:hover,
+  &--drag-over {
+    border-color: var(--color-primary);
+    background: rgba(233, 69, 96, 0.05);
+    box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  &--filled {
+    border-style: solid;
+    border-color: var(--color-primary);
+    padding: 0;
+  }
+
+  &--error {
+    border-color: var(--color-error);
+  }
+
+  &__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgba(233, 69, 96, 0.08);
+  }
+
+  &__icon {
+    display: block;
+    width: 1.625rem;
+    height: 1.625rem;
+    /* Person silhouette */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e94560' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  &__hint {
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    padding: 0 0.75rem;
+
+    strong {
+      display: block;
+      color: var(--color-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  }
+
+  &__meta {
+    display: block;
+    font-size: 0.625rem;
+    opacity: 0.65;
+    margin-top: 0.2rem;
+    letter-spacing: 0.01em;
+  }
+}
+
+// ─── Avatar overlay (hover / change) ─────────────────────────────────────────
+.avatar-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  .drop-zone:hover & {
+    opacity: 1;
+  }
+
+  &__label {
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+// ─── Selected file info strip ─────────────────────────────────────────────────
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 340px;
+  font-size: 0.875rem;
+
+  &__name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+
+  &__size {
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+  }
+}
+
+.btn-remove {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-error);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  transition: border-color 0.2s, background 0.2s;
+
+  &:hover {
+    border-color: var(--color-error);
+    background: rgba(248, 81, 73, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-error);
+    outline-offset: 2px;
+  }
+}
+
+// ─── Bio textarea ─────────────────────────────────────────────────────────────
+.textarea-wrap {
+  position: relative;
+}
+
+// Extra bottom padding so text never overlaps the counter
+.bio-textarea {
+  padding-bottom: 2.25rem;
+}
+
+.char-counter {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  line-height: 1;
+
+  &--warn {
+    color: var(--color-error);
+    font-weight: 600;
+  }
+}
+
+// ─── Action row ───────────────────────────────────────────────────────────────
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.btn-skip {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.5rem 0.25rem;
+  transition: color 0.2s;
+
+  &:hover { color: var(--color-text); }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+// Override btn-primary width — it's not full-width here
+.btn-save {
+  width: auto;
+  padding-inline: 2rem;
+  margin-top: 0;
+}

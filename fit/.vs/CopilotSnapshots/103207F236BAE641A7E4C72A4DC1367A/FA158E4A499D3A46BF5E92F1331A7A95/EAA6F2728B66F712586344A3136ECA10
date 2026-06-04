@@ -1,0 +1,11 @@
+﻿using fit.Models;
+using System;
+
+namespace fit.Repositories
+{
+    public interface ICoachInfoRepository
+    {
+        CoachInfo Create(CoachInfo coachInfo);
+        CoachInfo GetByUserId(Guid userId);
+    }
+}

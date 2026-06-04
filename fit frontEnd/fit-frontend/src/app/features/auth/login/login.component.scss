@@ -1,0 +1,11 @@
+@use 'sass:color';
+
+// ─── Design Tokens ───────────────────────────────────────────
+:host {
+  display: contents;
+}
+
+// Component uses global .auth-page layout from styles.scss
+// Only component-specific overrides here
+
+// Login page has no extra local styles needed — all shared

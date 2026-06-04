@@ -1,0 +1,201 @@
+<div class="auth-page" [class.auth-page--coach]="isCoach()">
+
+  <!-- Left brand panel — changes dynamically per role -->
+  <aside class="brand-panel" aria-hidden="true">
+    <div class="brand-glow brand-glow--top"></div>
+    <div class="brand-glow brand-glow--bottom"></div>
+    <div class="brand-content">
+      <div class="brand-logo">
+        <span class="brand-logo__icon"></span>
+        <span class="brand-logo__text">FIT</span>
+      </div>
+
+      @if (isCoach()) {
+        <h2 class="brand-headline">Lead.<br />Inspire.<br /><span class="text-accent">Transform.</span></h2>
+        <p class="brand-tagline">Build your coaching brand, manage athletes, and drive real results.</p>
+        <ul class="brand-features">
+          <li class="brand-feature">Manage your athletes</li>
+          <li class="brand-feature">Create custom programs</li>
+          <li class="brand-feature">Track performance metrics</li>
+          <li class="brand-feature">Build your coaching brand</li>
+        </ul>
+      } @else {
+        <h2 class="brand-headline">Train Hard.<br />Track Smart.<br /><span class="text-accent">Win Big.</span></h2>
+        <p class="brand-tagline">Join thousands of athletes pushing their limits every single day.</p>
+        <ul class="brand-features">
+          <li class="brand-feature">Personalised training plans</li>
+          <li class="brand-feature">Progress tracking &amp; analytics</li>
+          <li class="brand-feature">Connect with expert coaches</li>
+          <li class="brand-feature">Community challenges</li>
+        </ul>
+      }
+    </div>
+    <div class="brand-slash"></div>
+  </aside>
+
+  <!-- Right form panel -->
+  <main class="form-panel">
+    <div class="form-card">
+
+      <div class="mobile-logo" aria-label="FIT">FIT</div>
+
+      <div class="form-header">
+        <h1 class="form-title">Create account</h1>
+        <p class="form-subtitle">Choose your role and join the community</p>
+      </div>
+
+      <!-- Role selector -->
+      <div class="role-selector" role="group" aria-label="Account type">
+        <button
+          type="button"
+          class="role-btn"
+          [class.role-btn--active]="!isCoach()"
+          (click)="selectRole(UserRole.User)"
+          [attr.aria-pressed]="!isCoach()"
+        >
+          <span class="role-btn__icon athlete-icon" aria-hidden="true"></span>
+          <span class="role-btn__label">Athlete</span>
+        </button>
+        <button
+          type="button"
+          class="role-btn"
+          [class.role-btn--active]="isCoach()"
+          (click)="selectRole(UserRole.Coach)"
+          [attr.aria-pressed]="isCoach()"
+        >
+          <span class="role-btn__icon coach-icon" aria-hidden="true"></span>
+          <span class="role-btn__label">Coach</span>
+        </button>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate class="auth-form">
+
+        <!-- First & Last name row -->
+        <div class="field-row">
+          <div class="field-group">
+            <label for="reg-firstName" class="field-label">First name</label>
+            <input
+              id="reg-firstName"
+              type="text"
+              formControlName="firstName"
+              class="field-input"
+              [class.field-input--error]="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched"
+              placeholder="John"
+              autocomplete="given-name"
+              aria-required="true"
+              [attr.aria-invalid]="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched"
+              aria-describedby="firstName-error"
+            />
+            @if (registerForm.get('firstName')?.errors?.['required'] && registerForm.get('firstName')?.touched) {
+              <span id="firstName-error" class="field-error" role="alert">First name is required</span>
+            } @else if (registerForm.get('firstName')?.errors?.['minlength'] && registerForm.get('firstName')?.touched) {
+              <span id="firstName-error" class="field-error" role="alert">Minimum 2 characters</span>
+            }
+          </div>
+
+          <div class="field-group">
+            <label for="reg-lastName" class="field-label">Last name</label>
+            <input
+              id="reg-lastName"
+              type="text"
+              formControlName="lastName"
+              class="field-input"
+              [class.field-input--error]="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched"
+              placeholder="Doe"
+              autocomplete="family-name"
+              aria-required="true"
+              [attr.aria-invalid]="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched"
+              aria-describedby="lastName-error"
+            />
+            @if (registerForm.get('lastName')?.errors?.['required'] && registerForm.get('lastName')?.touched) {
+              <span id="lastName-error" class="field-error" role="alert">Last name is required</span>
+            } @else if (registerForm.get('lastName')?.errors?.['minlength'] && registerForm.get('lastName')?.touched) {
+              <span id="lastName-error" class="field-error" role="alert">Minimum 2 characters</span>
+            }
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field-group">
+          <label for="reg-email" class="field-label">Email address</label>
+          <input
+            id="reg-email"
+            type="email"
+            formControlName="email"
+            class="field-input"
+            [class.field-input--error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+            placeholder="you@example.com"
+            autocomplete="email"
+            aria-required="true"
+            [attr.aria-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+            aria-describedby="reg-email-error"
+          />
+          @if (registerForm.get('email')?.errors?.['required'] && registerForm.get('email')?.touched) {
+            <span id="reg-email-error" class="field-error" role="alert">Email is required</span>
+          } @else if (registerForm.get('email')?.errors?.['email'] && registerForm.get('email')?.touched) {
+            <span id="reg-email-error" class="field-error" role="alert">Please enter a valid email address</span>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <label for="reg-password" class="field-label">Password</label>
+          <div class="field-input-wrapper">
+            <input
+              id="reg-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              class="field-input"
+              [class.field-input--error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+              placeholder="Minimum 8 characters"
+              autocomplete="new-password"
+              aria-required="true"
+              [attr.aria-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+              aria-describedby="reg-password-error"
+            />
+            <button
+              type="button"
+              class="toggle-visibility"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            >{{ showPassword() ? 'Hide' : 'Show' }}</button>
+          </div>
+          @if (registerForm.get('password')?.errors?.['required'] && registerForm.get('password')?.touched) {
+            <span id="reg-password-error" class="field-error" role="alert">Password is required</span>
+          } @else if (registerForm.get('password')?.errors?.['minlength'] && registerForm.get('password')?.touched) {
+            <span id="reg-password-error" class="field-error" role="alert">Minimum 8 characters required</span>
+          }
+        </div>
+
+        <!-- Server error -->
+        @if (errorMessage()) {
+          <div class="alert-error" role="alert" aria-live="assertive">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="isLoading()"
+          [attr.aria-busy]="isLoading()"
+        >
+          @if (isLoading()) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+            Creating account...
+          } @else {
+            Create Account
+          }
+        </button>
+
+      </form>
+
+      <p class="form-switch">
+        Already have an account?&nbsp;<a routerLink="/auth/login" class="link-accent">Sign in</a>
+      </p>
+
+    </div>
+  </main>
+
+</div>

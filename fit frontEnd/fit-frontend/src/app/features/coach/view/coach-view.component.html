@@ -1,0 +1,97 @@
+<div class="view-page">
+
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="nav__brand">
+      <span class="nav__logo">FIT</span>
+      <span class="nav__tagline">COACHES</span>
+    </div>
+    <button class="btn-back" (click)="goBack()">← Back to Coaches</button>
+  </header>
+
+  <!-- States -->
+  @if (isLoading()) {
+    <div class="state-center">
+      <div class="spinner"></div>
+      <p>Loading profile...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="state-center">
+      <p class="state-error-text">{{ errorMessage() }}</p>
+      <button class="btn-back" (click)="goBack()">← Back to Coaches</button>
+    </div>
+  } @else if (coach()) {
+
+    <main class="profile-main">
+
+      <!-- Hero card -->
+      <div class="profile-card">
+
+        <!-- Avatar -->
+        <div class="profile-card__avatar">
+          @if (getAvatarSrc(coach()!.profileImageUrl); as src) {
+            <img [src]="src" [alt]="coach()!.firstName + ' ' + coach()!.lastName" class="profile-card__avatar-img" />
+          } @else {
+            <div class="profile-card__avatar-initials">{{ getInitials(coach()!) }}</div>
+          }
+        </div>
+
+        <!-- Name & sport -->
+        <h1 class="profile-card__name">{{ coach()!.firstName }} {{ coach()!.lastName }}</h1>
+        <div class="profile-card__sport">
+          <span class="sport-badge" [attr.data-sport]="coach()!.sport">
+            {{ getSportIcon(coach()!.sport) }} {{ coach()!.sport }}
+          </span>
+        </div>
+
+        <!-- Bio -->
+        @if (coach()!.bio) {
+          <p class="profile-card__bio">{{ coach()!.bio }}</p>
+        }
+
+      </div>
+
+      <!-- Details grid -->
+      <div class="details-grid">
+
+        <div class="detail-block">
+          <span class="detail-block__label">Location</span>
+          <span class="detail-block__value">📍 {{ coach()!.city }}, {{ coach()!.municipality }}</span>
+        </div>
+
+        <div class="detail-block">
+          <span class="detail-block__label">Experience</span>
+          <span class="detail-block__value">🏆 {{ coach()!.yearsOfExperience }} year{{ coach()!.yearsOfExperience !== 1 ? 's' : '' }}</span>
+        </div>
+
+        <div class="detail-block">
+          <span class="detail-block__label">Working Hours</span>
+          <span class="detail-block__value">⏰ {{ formatHours(coach()!.workingHoursFrom, coach()!.workingHoursTo) }}</span>
+        </div>
+
+        @if (coach()!.certificates) {
+          <div class="detail-block">
+            <span class="detail-block__label">Certificates</span>
+            <span class="detail-block__value">🎓 {{ coach()!.certificates }}</span>
+          </div>
+        }
+
+      </div>
+
+      <!-- Available days -->
+      @if (coach()!.workingDays.length) {
+        <div class="days-section">
+          <h3 class="days-section__title">Available Days</h3>
+          <div class="days-section__pills">
+            @for (day of getUniqueDays(coach()!.workingDays); track day) {
+              <span class="day-pill day-pill--active">{{ day }}</span>
+            }
+          </div>
+        </div>
+      }
+
+    </main>
+
+  }
+
+</div>

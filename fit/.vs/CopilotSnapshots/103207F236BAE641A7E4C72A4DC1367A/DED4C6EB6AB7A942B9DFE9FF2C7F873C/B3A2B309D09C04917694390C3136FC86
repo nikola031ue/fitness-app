@@ -1,0 +1,13 @@
+﻿using fit.DTOs;
+using fit.Models;
+using System;
+
+namespace fit.Services
+{
+    public interface ICoachInfoService
+    {
+        CoachInfo Save(Guid userId, CoachInfoRequest request);
+
+        void UpdateProfileMedia(UpdateProfileMediaRequest request);
+    }
+}

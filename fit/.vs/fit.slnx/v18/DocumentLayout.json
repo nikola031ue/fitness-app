@@ -1,0 +1,491 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Projects2025\\Learning\\fit\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|c:\\projects2025\\learning\\fit\\fit\\fit\\services\\icoachinfoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\services\\icoachinfoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\services\\coachinfoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\services\\coachinfoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\controllers\\coachinfocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\controllers\\coachinfocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|c:\\projects2025\\learning\\fit\\fit\\fit\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\infrastructure\\simpledependencyresolver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\infrastructure\\simpledependencyresolver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\repositories\\postgresuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\repositories\\postgresuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\repositories\\inmemorycoachinforepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\repositories\\inmemorycoachinforepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\repositories\\postgrescoachinforepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\repositories\\postgrescoachinforepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\repositories\\icoachinforepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\repositories\\icoachinforepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\dtos\\updateprofilerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\dtos\\updateprofilerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\dtos\\profileresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\dtos\\profileresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\U6071631\\.copilot\\plans\\plan-profile-get-put-endpoint.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\repositories\\inmemoryuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\repositories\\inmemoryuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\services\\iprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\services\\iprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|C:\\Projects2025\\Learning\\fit\\fit\\fit\\services\\profileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E38ECFDD-6301-4596-BD4A-F280F1435A66}|fit\\fit.csproj|solutionrelative:fit\\fit\\services\\profileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 42,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:142:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:141:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:140:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:143:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:144:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:145:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:146:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:135:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:139:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:138:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:149:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:148:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:147:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:141:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:140:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:139:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:137:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:136:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:135:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:144:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:143:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:142:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:141:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:136:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:153:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:152:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:155:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:154:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ICoachInfoService.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Services\\ICoachInfoService.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Services\\ICoachInfoService.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Services\\ICoachInfoService.cs",
+              "RelativeToolTip": "fit\\fit\\Services\\ICoachInfoService.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T21:41:46.511Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SimpleDependencyResolver.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Infrastructure\\SimpleDependencyResolver.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Infrastructure\\SimpleDependencyResolver.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Infrastructure\\SimpleDependencyResolver.cs",
+              "RelativeToolTip": "fit\\fit\\Infrastructure\\SimpleDependencyResolver.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:03:10.032Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ProfileController.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Controllers\\ProfileController.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Controllers\\ProfileController.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Controllers\\ProfileController.cs",
+              "RelativeToolTip": "fit\\fit\\Controllers\\ProfileController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAkwCgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:03:00.377Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProfileService.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Services\\ProfileService.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Services\\ProfileService.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Services\\ProfileService.cs",
+              "RelativeToolTip": "fit\\fit\\Services\\ProfileService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:02:48.619Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "IProfileService.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Services\\IProfileService.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Services\\IProfileService.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Services\\IProfileService.cs",
+              "RelativeToolTip": "fit\\fit\\Services\\IProfileService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:02:38.145Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "InMemoryUserRepository.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\InMemoryUserRepository.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Repositories\\InMemoryUserRepository.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\InMemoryUserRepository.cs",
+              "RelativeToolTip": "fit\\fit\\Repositories\\InMemoryUserRepository.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:02:29.214Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PostgresUserRepository.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\PostgresUserRepository.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Repositories\\PostgresUserRepository.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\PostgresUserRepository.cs",
+              "RelativeToolTip": "fit\\fit\\Repositories\\PostgresUserRepository.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:02:21.041Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IUserRepository.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\IUserRepository.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Repositories\\IUserRepository.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\IUserRepository.cs",
+              "RelativeToolTip": "fit\\fit\\Repositories\\IUserRepository.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAIBWwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:02:15.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "InMemoryCoachInfoRepository.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\InMemoryCoachInfoRepository.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Repositories\\InMemoryCoachInfoRepository.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\InMemoryCoachInfoRepository.cs",
+              "RelativeToolTip": "fit\\fit\\Repositories\\InMemoryCoachInfoRepository.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAEwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:02:05.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ICoachInfoRepository.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\ICoachInfoRepository.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Repositories\\ICoachInfoRepository.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\ICoachInfoRepository.cs",
+              "RelativeToolTip": "fit\\fit\\Repositories\\ICoachInfoRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:01:46.904Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UpdateProfileRequest.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\DTOs\\UpdateProfileRequest.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\DTOs\\UpdateProfileRequest.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\DTOs\\UpdateProfileRequest.cs",
+              "RelativeToolTip": "fit\\fit\\DTOs\\UpdateProfileRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:01:38.547Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ProfileResponse.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\DTOs\\ProfileResponse.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\DTOs\\ProfileResponse.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\DTOs\\ProfileResponse.cs",
+              "RelativeToolTip": "fit\\fit\\DTOs\\ProfileResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T15:01:33.83Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "plan-profile-get-put-endpoint.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\U6071631\\.copilot\\plans\\plan-profile-get-put-endpoint.md",
+              "RelativeDocumentMoniker": "..\\..\\..\\Users\\U6071631\\.copilot\\plans\\plan-profile-get-put-endpoint.md",
+              "ToolTip": "C:\\Users\\U6071631\\.copilot\\plans\\plan-profile-get-put-endpoint.md [Preview]",
+              "RelativeToolTip": "..\\..\\..\\Users\\U6071631\\.copilot\\plans\\plan-profile-get-put-endpoint.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-05-22T15:01:25.244Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CoachInfoController.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Controllers\\CoachInfoController.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Controllers\\CoachInfoController.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Controllers\\CoachInfoController.cs",
+              "RelativeToolTip": "fit\\fit\\Controllers\\CoachInfoController.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAWwBgAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T13:16:06.295Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CoachInfoService.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Services\\CoachInfoService.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Services\\CoachInfoService.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Services\\CoachInfoService.cs",
+              "RelativeToolTip": "fit\\fit\\Services\\CoachInfoService.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAswC0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T13:15:59.825Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PostgresCoachInfoRepository.cs",
+              "DocumentMoniker": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\PostgresCoachInfoRepository.cs",
+              "RelativeDocumentMoniker": "fit\\fit\\Repositories\\PostgresCoachInfoRepository.cs",
+              "ToolTip": "C:\\Projects2025\\Learning\\fit\\fit\\fit\\Repositories\\PostgresCoachInfoRepository.cs",
+              "RelativeToolTip": "fit\\fit\\Repositories\\PostgresCoachInfoRepository.cs",
+              "ViewState": "AgIAAP0AAAAAAAAAAAAUwKUAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T13:15:47.531Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 242,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 242,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{5a4e9529-b6a0-46b5-be4f-0f0b239bc0eb}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{a80febb4-e7e0-4147-b476-21aaf2453969}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

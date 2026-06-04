@@ -1,0 +1,172 @@
+<div class="setup-page">
+
+  <!-- ── Header ── -->
+  <header class="setup-header">
+    <div class="setup-logo" aria-label="FIT">FIT</div>
+    <nav class="setup-steps" aria-label="Registration progress">
+      <span class="step step--done">
+        <span class="step__dot" aria-hidden="true"></span>Account created
+      </span>
+      <span class="step__connector" aria-hidden="true"></span>
+      <span class="step step--done">
+        <span class="step__dot" aria-hidden="true"></span>Coach profile
+      </span>
+      <span class="step__connector" aria-hidden="true"></span>
+      <span class="step step--active" aria-current="step">
+        <span class="step__dot" aria-hidden="true"></span>Profile page
+      </span>
+    </nav>
+  </header>
+
+  <!-- ── Card ── -->
+  <main class="setup-main">
+    <div class="setup-card">
+
+      <div class="setup-card__header">
+        <h1 class="setup-card__title">Set up your public profile</h1>
+        <p class="setup-card__subtitle">
+          Help athletes find and connect with you.
+          Both fields are optional — you can always update them later.
+        </p>
+      </div>
+
+      <!-- ── Profile photo ── -->
+      <section class="media-section" aria-labelledby="photo-title">
+        <h2 class="section-title" id="photo-title">Profile photo</h2>
+
+        <div class="photo-area">
+
+          <!-- Drop zone (circle) -->
+          <div
+            #dropZone
+            class="drop-zone"
+            [class.drop-zone--drag-over]="isDragOver()"
+            [class.drop-zone--filled]="previewUrl()"
+            [class.drop-zone--error]="fileError()"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="previewUrl() ? 'Change profile photo' : 'Upload profile photo. Click or drag and drop.'"
+            (click)="fileInput.click()"
+            (keydown)="onDropZoneKeydown($event, fileInput)"
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave()"
+            (drop)="onDrop($event)"
+          >
+            @if (previewUrl()) {
+              <img
+                [src]="previewUrl()"
+                alt="Profile photo preview"
+                class="avatar-preview"
+              />
+              <div class="avatar-overlay" aria-hidden="true">
+                <span class="avatar-overlay__label">Change</span>
+              </div>
+            } @else {
+              <div class="drop-zone__icon-wrap" aria-hidden="true">
+                <span class="drop-zone__icon"></span>
+              </div>
+              <p class="drop-zone__hint">
+                <strong>Click to upload</strong> or drag &amp; drop
+                <span class="drop-zone__meta">JPEG · PNG · WebP &mdash; max 5&thinsp;MB</span>
+              </p>
+            }
+          </div>
+
+          <!-- Hidden file input -->
+          <input
+            #fileInput
+            type="file"
+            class="sr-only"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="onFileInputChange($event)"
+            aria-label="Select profile photo"
+          />
+
+        </div>
+
+        <!-- Selected file strip -->
+        @if (selectedFile()) {
+          <div class="file-info" role="status" aria-live="polite">
+            <span class="file-info__name">{{ selectedFile()!.name }}</span>
+            <span class="file-info__size">{{ selectedFileSize() }}</span>
+            <button
+              type="button"
+              class="btn-remove"
+              (click)="removeFile()"
+              aria-label="Remove selected photo"
+            >Remove</button>
+          </div>
+        }
+
+        @if (fileError()) {
+          <p class="field-error" role="alert">{{ fileError() }}</p>
+        }
+
+      </section>
+
+      <!-- ── Bio ── -->
+      <section class="media-section" aria-labelledby="bio-title">
+        <h2 class="section-title" id="bio-title">Bio</h2>
+
+        <div class="field-group">
+          <label for="coach-bio" class="field-label">
+            Short description
+            <span class="field-optional">(optional)</span>
+          </label>
+          <div class="textarea-wrap">
+            <textarea
+              id="coach-bio"
+              class="field-textarea bio-textarea"
+              rows="5"
+              [value]="bio()"
+              (input)="onBioInput($event)"
+              [attr.maxlength]="BIO_MAX"
+              placeholder="Share your coaching philosophy, specialties, and what makes working with you unique..."
+              aria-describedby="bio-counter"
+            ></textarea>
+            <span
+              id="bio-counter"
+              class="char-counter"
+              [class.char-counter--warn]="isNearLimit()"
+              aria-live="polite"
+              aria-atomic="true"
+            >{{ bio().length }}&thinsp;/&thinsp;{{ BIO_MAX }}</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Server error -->
+      @if (errorMessage()) {
+        <div class="alert-error" role="alert" aria-live="assertive">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Actions -->
+      <div class="action-row">
+        <button
+          type="button"
+          class="btn-skip"
+          (click)="skip()"
+        >Skip for now</button>
+        <button
+          type="button"
+          class="btn-primary btn-save"
+          (click)="onSubmit()"
+          [disabled]="isLoading()"
+          [attr.aria-busy]="isLoading()"
+        >
+          @if (isLoading()) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+            Saving...
+          } @else {
+            Save &amp; Finish
+          }
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+</div>

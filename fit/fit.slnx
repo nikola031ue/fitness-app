@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="fit.Tests/fit.Tests.csproj" Id="0f274c82-7baf-49cc-929b-602320c582cb" />
+  <Project Path="fit/fit.csproj" Id="e38ecfdd-6301-4596-bd4a-f280f1435a66" />
+</Solution>
