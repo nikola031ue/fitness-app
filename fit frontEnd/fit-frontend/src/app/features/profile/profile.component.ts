@@ -224,7 +224,7 @@ export class ProfileComponent implements OnInit {
       ? (dataUrl.startsWith('data:') ? dataUrl.split(',')[1] : dataUrl)
       : null;
     const request: CoachMediaRequest = { userId, bio: this.bio(), profileImageUrl };
-    this.coachService.updateMedia(request).subscribe({
+    this.coachService.uploadProfileMedia(request).subscribe({
       next: () => { this.isSavingMedia.set(false); this.flash(this.successMedia); },
       error: (err) => { this.isSavingMedia.set(false); this.errorMedia.set(err.error?.message ?? 'Save failed.'); }
     });
